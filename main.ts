@@ -8,5 +8,6 @@ const { posts } = JSON.parse(readFileSync(join(here, "POSTS.json"), "utf8")) as 
 };
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "out");
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "tuesday.txt"), posts.join("\n") + "\n");
-console.log(`Tuesday boost: ${posts.length} post(s) in the entry`);
+const valid = posts.filter((p) => p.startsWith("https://x.com/leo_thoomaz/status/"));
+writeFileSync(join(out, "tuesday.txt"), valid.join("\n") + "\n");
+console.log(`Tuesday boost: ${valid.length} post(s) in the entry`);
